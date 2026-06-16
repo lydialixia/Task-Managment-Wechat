@@ -7,7 +7,6 @@ const PRIORITY_CLASS = { '高': 'High', '中': 'Medium', '低': 'Low' };
 Page({
   data: {
     activeCount: 0,
-    counts: { total: 0, '待办': 0, '进行中': 0, '已完成': 0 },
     overdueCount: 0,
     projectCount: 0,
     todoCount: 0,
@@ -35,7 +34,6 @@ Page({
 
     this.setData({
       activeCount: counts['进行中'],
-      counts,
       overdueCount: data.tasks.filter((task) => isOverdue(task.deadline, task.status)).length,
       projectCount: data.projects.length,
       todoCount: counts['待办'],
