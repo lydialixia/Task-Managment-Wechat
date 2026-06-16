@@ -1,0 +1,59 @@
+<view class="page">
+  <view class="row-between topbar">
+    <view>
+      <view class="section-title top-title">项目</view>
+      <text class="muted">{{projectLabel}}</text>
+    </view>
+    <navigator class="btn" url="/pages/project-edit/project-edit">新增</navigator>
+  </view>
+
+  <view class="filters">
+    <input class="keyword" value="{{keyword}}" placeholder="搜索项目名称或说明" bindinput="changeKeyword" />
+    <picker mode="selector" range="{{departmentOptions}}" value="{{departmentIndex}}" bindchange="changeDepartment">
+      <view class="filter">部门：{{departmentOptions[departmentIndex]}}</view>
+    </picker>
+    <picker mode="selector" range="{{ownerOptions}}" value="{{ownerIndex}}" bindchange="changeOwner">
+      <view class="filter">负责人：{{ownerOptions[ownerIndex]}}</view>
+    </picker>
+  </view>
+
+  <block wx:if="{{projects.length}}">
+    <view wx:for="{{projects}}" wx:key="id" class="card project">
+      <view class="row-between">
+        <view>
+          <text class="project-name">{{item.name}}</text>
+          <view class="project-meta">{{item.department || '未填写部门'}} · {{item.owner || '未填写负责人'}}</view>
+        </view>
+        <navigator class="btn ghost small" url="/pages/project-edit/project-edit?id={{item.id}}">编辑</navigator>
+      </view>
+      <view wx:if="{{item.description}}" class="description">{{item.description}}</view>
+      <view wx:if="{{item.tags.length}}">
+        <text wx:for="{{item.tags}}" wx:key="*this" class="chip">{{item}}</text>
+      </view>
+
+      <view class="project-summary">
+        <text>{{item.taskCount}} 个任务</text>
+        <text>{{item.doneCount}} 已完成</text>
+        <text>{{item.overdueCount}} 逾期</text>
+      </view>
+
+      <view wx:if="{{item.tasks.length}}" class="task-list">
+        <navigator
+          wx:for="{{item.tasks}}"
+          wx:key="id"
+          class="task-row"
+          url="/pages/task-edit/task-edit?id={{item.id}}"
+        >
+          <view>
+            <view class="task-title">{{item.title}}</view>
+            <view class="muted">{{item.deadline || '无截止日期'}} · {{item.department || '未填写部门'}}</view>
+          </view>
+          <text class="pill status-{{item.statusClass}}">{{item.status}}</text>
+        </navigator>
+      </view>
+
+      <navigator class="btn secondary full" url="/pages/task-edit/task-edit?projectId={{item.id}}">新增任务</navigator>
+    </view>
+  </block>
+  <view wx:else class="card empty">暂无符合条件的项目。</view>
+</view>

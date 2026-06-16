@@ -1,0 +1,57 @@
+<view class="page">
+  <view class="hero">
+    <view>
+      <text class="eyebrow">任务管理</text>
+      <view class="hero-title">项目、截止日期和任务进展一目了然。</view>
+    </view>
+    <view class="hero-count">{{counts.total}}</view>
+  </view>
+
+  <view class="stats">
+    <view class="stat">
+      <text class="stat-number">{{projectCount}}</text>
+      <text class="stat-label">项目</text>
+    </view>
+    <view class="stat">
+      <text class="stat-number">{{todoCount}}</text>
+      <text class="stat-label">待办</text>
+    </view>
+    <view class="stat">
+      <text class="stat-number">{{activeCount}}</text>
+      <text class="stat-label">进行中</text>
+    </view>
+    <view class="stat">
+      <text class="stat-number">{{overdueCount}}</text>
+      <text class="stat-label">逾期</text>
+    </view>
+  </view>
+
+  <view class="toolbar">
+    <navigator class="btn" url="/pages/project-edit/project-edit">新建项目</navigator>
+    <navigator class="btn secondary" url="/pages/task-edit/task-edit">新建任务</navigator>
+  </view>
+
+  <view class="section-title">近期任务</view>
+  <block wx:if="{{upcoming.length}}">
+    <navigator
+      wx:for="{{upcoming}}"
+      wx:key="id"
+      class="card task-card"
+      url="/pages/task-edit/task-edit?id={{item.id}}"
+    >
+      <view class="row-between">
+        <text class="task-title">{{item.title}}</text>
+        <text class="pill priority-{{item.priorityClass}}">{{item.priority}}</text>
+      </view>
+      <view class="task-meta">{{item.projectName}} · {{item.department || '未填写部门'}}</view>
+      <view class="row-between task-footer">
+        <text class="{{item.overdue ? 'date overdue' : 'date'}}">{{item.deadlineLabel}}</text>
+        <text class="pill status-{{item.statusClass}}">{{item.status}}</text>
+      </view>
+      <view wx:if="{{item.tags.length}}">
+        <text wx:for="{{item.tags}}" wx:key="*this" class="chip">{{item}}</text>
+      </view>
+    </navigator>
+  </block>
+  <view wx:else class="card empty">暂无近期任务。</view>
+</view>

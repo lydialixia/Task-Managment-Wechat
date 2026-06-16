@@ -1,0 +1,52 @@
+.topbar {
+  margin-bottom: 16rpx;
+}
+
+.top-title {
+  margin-bottom: 4rpx;
+}
+
+.filters {
+  display: grid;
+  gap: 14rpx;
+  grid-template-columns: 1fr 1fr;
+  margin-bottom: 20rpx;
+}
+
+.filter {
+  background: #ffffff;
+  border: 1rpx solid #dbe3ef;
+  border-radius: 10rpx;
+  color: #334155;
+  min-height: 76rpx;
+  padding: 20rpx;
+}
+
+.date-heading {
+  color: #111827;
+  font-size: 30rpx;
+  font-weight: 800;
+  margin: 28rpx 0 14rpx;
+}
+
+.task-title {
+  color: #111827;
+  font-size: 30rpx;
+  font-weight: 700;
+  max-width: 500rpx;
+}
+
+.task-meta {
+  color: #64748b;
+  font-size: 24rpx;
+  margin: 12rpx 0;
+}
+
+.task-footer {
+  margin-top: 12rpx;
+}
+
+.overdue {
+  color: #b91c1c;
+  font-weight: 700;
+}

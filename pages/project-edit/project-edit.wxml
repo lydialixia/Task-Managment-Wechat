@@ -1,0 +1,29 @@
+<view class="page">
+  <form bindsubmit="save">
+    <view class="card">
+      <view class="field">
+        <text class="label">项目名称</text>
+        <input name="name" value="{{project.name}}" placeholder="例如：Q3 招聘计划" />
+      </view>
+      <view class="field">
+        <text class="label">部门</text>
+        <input name="department" value="{{project.department}}" placeholder="例如：人事、产品、运营" />
+      </view>
+      <view class="field">
+        <text class="label">负责人</text>
+        <input name="owner" value="{{project.owner}}" placeholder="负责人姓名" />
+      </view>
+      <view class="field">
+        <text class="label">标签</text>
+        <input name="tags" value="{{tagText}}" placeholder="用英文逗号分隔多个标签" />
+      </view>
+      <view class="field">
+        <text class="label">说明</text>
+        <textarea name="description" value="{{project.description}}" placeholder="项目范围、备注或目标" />
+      </view>
+      <button class="btn" formType="submit">保存项目</button>
+    </view>
+  </form>
+
+  <button wx:if="{{project.id}}" class="btn danger" bindtap="remove">删除项目</button>
+</view>

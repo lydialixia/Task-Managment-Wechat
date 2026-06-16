@@ -1,0 +1,77 @@
+<view class="page">
+  <form bindsubmit="save">
+    <view class="card">
+      <view class="field">
+        <text class="label">任务标题</text>
+        <input name="title" value="{{task.title}}" placeholder="需要完成什么？" />
+      </view>
+
+      <view class="field">
+        <text class="label">所属项目</text>
+        <picker mode="selector" range="{{projectNames}}" value="{{projectIndex}}" bindchange="changeProject">
+          <view>{{projectNames[projectIndex] || '请选择项目'}}</view>
+        </picker>
+      </view>
+
+      <view class="field two-col">
+        <view>
+          <text class="label">状态</text>
+          <picker mode="selector" range="{{statusOptions}}" value="{{statusIndex}}" bindchange="changeStatus">
+            <view>{{statusOptions[statusIndex]}}</view>
+          </picker>
+        </view>
+        <view>
+          <text class="label">优先级</text>
+          <picker mode="selector" range="{{priorityOptions}}" value="{{priorityIndex}}" bindchange="changePriority">
+            <view>{{priorityOptions[priorityIndex]}}</view>
+          </picker>
+        </view>
+      </view>
+
+      <view class="field">
+        <text class="label">截止日期</text>
+        <picker mode="date" value="{{task.deadline}}" bindchange="changeDeadline">
+          <view>{{task.deadline || '选择日期'}}</view>
+        </picker>
+      </view>
+
+      <view class="field">
+        <text class="label">部门</text>
+        <input name="department" value="{{task.department}}" placeholder="例如：产品、财务" />
+      </view>
+
+      <view class="field">
+        <text class="label">负责人</text>
+        <input name="assignee" value="{{task.assignee}}" placeholder="任务负责人" />
+      </view>
+
+      <view class="field">
+        <text class="label">标签</text>
+        <input name="tags" value="{{tagText}}" placeholder="用英文逗号分隔多个标签" />
+      </view>
+
+      <view class="field">
+        <text class="label">任务说明</text>
+        <textarea name="notes" value="{{task.notes}}" placeholder="背景、目标、链接或注意事项" />
+      </view>
+
+      <view class="field">
+        <text class="label">新增进展</text>
+        <textarea name="newUpdate" value="" placeholder="记录本次进展、阻塞点或下一步" />
+      </view>
+
+      <button class="btn" formType="submit">保存任务</button>
+    </view>
+  </form>
+
+  <view wx:if="{{updates.length}}" class="section-title">进展记录</view>
+  <view wx:for="{{updates}}" wx:key="id" class="card update-card">
+    <view class="row-between">
+      <text class="update-author">{{item.author || '未署名'}}</text>
+      <text class="muted">{{item.created_at}}</text>
+    </view>
+    <view class="update-content">{{item.content}}</view>
+  </view>
+
+  <button wx:if="{{task.id}}" class="btn danger" bindtap="remove">删除任务</button>
+</view>

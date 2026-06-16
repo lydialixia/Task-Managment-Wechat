@@ -1,0 +1,87 @@
+.topbar {
+  margin-bottom: 16rpx;
+}
+
+.top-title {
+  margin-bottom: 4rpx;
+}
+
+.filters {
+  display: grid;
+  gap: 14rpx;
+  grid-template-columns: 1fr 1fr;
+  margin-bottom: 20rpx;
+}
+
+.keyword {
+  grid-column: 1 / -1;
+}
+
+.filter {
+  background: #ffffff;
+  border: 1rpx solid #dbe3ef;
+  border-radius: 10rpx;
+  box-sizing: border-box;
+  color: #334155;
+  min-height: 76rpx;
+  padding: 20rpx;
+}
+
+.project-name {
+  color: #111827;
+  display: block;
+  font-size: 34rpx;
+  font-weight: 800;
+}
+
+.project-meta,
+.description {
+  color: #64748b;
+  font-size: 24rpx;
+  margin-top: 8rpx;
+}
+
+.small {
+  min-height: 64rpx;
+  padding: 0 22rpx;
+}
+
+.project-summary {
+  background: #f8fafc;
+  border-radius: 10rpx;
+  color: #475569;
+  display: grid;
+  font-size: 24rpx;
+  grid-template-columns: repeat(3, 1fr);
+  margin: 20rpx 0;
+  padding: 18rpx;
+  text-align: center;
+}
+
+.task-list {
+  border-top: 1rpx solid #e5e7eb;
+  margin-top: 14rpx;
+}
+
+.task-row {
+  align-items: center;
+  border-bottom: 1rpx solid #e5e7eb;
+  display: flex;
+  justify-content: space-between;
+  padding: 18rpx 0;
+}
+
+.task-title {
+  color: #111827;
+  font-size: 28rpx;
+  font-weight: 700;
+  max-width: 450rpx;
+}
+
+.full {
+  box-sizing: border-box;
+  display: flex;
+  margin-top: 20rpx;
+  max-width: 100%;
+  width: 100%;
+}

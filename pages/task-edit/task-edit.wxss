@@ -1,0 +1,25 @@
+.two-col {
+  display: grid;
+  gap: 16rpx;
+  grid-template-columns: 1fr 1fr;
+}
+
+button.btn {
+  width: 100%;
+}
+
+.update-card {
+  margin-bottom: 16rpx;
+}
+
+.update-author {
+  color: #111827;
+  font-weight: 700;
+}
+
+.update-content {
+  color: #334155;
+  line-height: 1.55;
+  margin-top: 12rpx;
+  white-space: pre-wrap;
+}

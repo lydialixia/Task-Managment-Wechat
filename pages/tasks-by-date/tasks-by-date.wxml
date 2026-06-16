@@ -1,0 +1,45 @@
+<view class="page">
+  <view class="row-between topbar">
+    <view>
+      <view class="section-title top-title">按日期查看任务</view>
+      <text class="muted">按截止日期排序</text>
+    </view>
+    <navigator class="btn" url="/pages/task-edit/task-edit">新增</navigator>
+  </view>
+
+  <view class="filters">
+    <picker mode="selector" range="{{statusOptions}}" value="{{statusIndex}}" bindchange="changeStatus">
+      <view class="filter">状态：{{statusOptions[statusIndex]}}</view>
+    </picker>
+    <picker mode="selector" range="{{departmentOptions}}" value="{{departmentIndex}}" bindchange="changeDepartment">
+      <view class="filter">部门：{{departmentOptions[departmentIndex]}}</view>
+    </picker>
+  </view>
+
+  <block wx:if="{{groups.length}}">
+    <view wx:for="{{groups}}" wx:key="dateKey" class="date-group">
+      <view class="date-heading">{{item.label}} {{item.weekday}}</view>
+      <navigator
+        wx:for="{{item.tasks}}"
+        wx:for-item="task"
+        wx:key="id"
+        class="card task-card"
+        url="/pages/task-edit/task-edit?id={{task.id}}"
+      >
+        <view class="row-between">
+          <text class="task-title">{{task.title}}</text>
+        <text class="pill priority-{{task.priorityClass}}">{{task.priority}}</text>
+        </view>
+        <view class="task-meta">{{task.projectName}} · {{task.department || '未填写部门'}}</view>
+        <view class="row-between task-footer">
+          <text class="{{task.overdue ? 'overdue' : 'muted'}}">{{task.assignee || '未分配'}}</text>
+          <text class="pill status-{{task.statusClass}}">{{task.status}}</text>
+        </view>
+        <view wx:if="{{task.tags.length}}">
+          <text wx:for="{{task.tags}}" wx:key="*this" class="chip">{{item}}</text>
+        </view>
+      </navigator>
+    </view>
+  </block>
+  <view wx:else class="card empty">暂无符合条件的任务。</view>
+</view>
